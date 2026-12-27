@@ -1,0 +1,21 @@
+{
+  "realm":"electro-kavir",
+  "enabled":true,
+  "displayName":"الکتروکویـر",
+  "registrationAllowed":false,
+  "clients":[{
+    "clientId":"nazar-sanji",
+    "name":"Nazar Sanji",
+    "enabled":true,
+    "protocol":"openid-connect",
+    "publicClient":false,
+    "secret":"change-this-client-secret",
+    "standardFlowEnabled":true,
+    "directAccessGrantsEnabled":false,
+    "redirectUris":["http://localhost:3000/api/auth/callback/keycloak"],
+    "webOrigins":["http://localhost:3000"],
+    "attributes":{"post.logout.redirect.uris":"http://localhost:3000/*"}
+  }],
+  "roles":{"realm":[{"name":"survey-admin","description":"دسترسی داشبورد و خروجی"}]},
+  "users":[]
+}
