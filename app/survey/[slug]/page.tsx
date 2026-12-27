@@ -2,7 +2,8 @@
 import {use,useEffect,useState} from "react";
 type Question={id:string;text:string;type:"SCALE"|"YES_NO"|"TEXT"};type Survey={title:string;description:string;shops:{id:string;name:string}[];questions:Question[]};
 const scale=["عالی","خوب","متوسط","ضعیف"];
-export default function SurveyPage({params}:{params:Promise<{slug:string}>}){\n const {slug}=use(params);
+export default function SurveyPage({params}:{params:Promise<{slug:string}>}){
+ const {slug}=use(params);
  const [survey,setSurvey]=useState<Survey|null>(null),[form,setForm]=useState<Record<string,string>>({}),[loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[done,setDone]=useState(false),[error,setError]=useState("");
  useEffect(()=>{fetch("/api/surveys/"+slug).then(r=>r.json()).then(x=>{if(x.error)setError(x.error);else setSurvey(x)}).catch(()=>setError("خطا در دریافت فرم")).finally(()=>setLoading(false))},[slug]);
  const set=(k:string,v:string)=>setForm(x=>({...x,[k]:v}));
