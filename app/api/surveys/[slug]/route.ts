@@ -2,16 +2,16 @@ import {NextResponse} from "next/server";
 import {prisma} from "@/src/lib/prisma";
 export async function GET(_req:Request,{params}:{params:Promise<{slug:string}>}){
  const {slug}=await params;
- const survey=await prisma.survey.findUnique({where:{slug},include:{shops:{where:{active:true},orderBy:{name:"asc"}},questions:{where:{active:true},orderBy:{sortOrder:"asc"}}}});
+ const survey=await prisma.survey.findUnique({where:{slug},include:{shops:{where:{active:true,groupKey:"shirkuh"},orderBy:{name:"asc"}},questions:{where:{active:true},orderBy:{sortOrder:"asc"}}}});
  if(!survey||!survey.active)return NextResponse.json({error:"نظرسنجی یافت نشد"},{status:404});
- return NextResponse.json({id:survey.id,slug:survey.slug,title:survey.title,description:survey.description,shops:survey.shops,questions:survey.questions});
+ return NextResponse.json({id:survey.id,slug:survey.slug,title:survey.title,description:survey.description,shops:scopedShops,questions:survey.questions});
 }
 export async function POST(req:Request,{params}:{params:Promise<{slug:string}>}){
  const {slug}=await params; const body=await req.json();
  if(!body.fullName||!body.personnelCode||!body.shopId)return NextResponse.json({error:"نام، کد پرسنلی و فروشگاه الزامی است"},{status:400});
  const survey=await prisma.survey.findUnique({where:{slug},include:{questions:{where:{active:true}}}});
  if(!survey||!survey.active)return NextResponse.json({error:"نظرسنجی فعال نیست"},{status:404});
- const shop=await prisma.shop.findFirst({where:{id:body.shopId,surveyId:survey.id,active:true}});
+ const shop=await prisma.shop.findFirst({where:{id:body.shopId,surveyId:survey.id,groupKey:survey.shopGroup,active:true}});
  if(!shop)return NextResponse.json({error:"فروشگاه معتبر نیست"},{status:400});
  const duplicate=await prisma.response.findFirst({where:{surveyId:survey.id,personnelCode:String(body.personnelCode)}});
  if(duplicate)return NextResponse.json({error:"برای این کد پرسنلی قبلاً پاسخ ثبت شده است"},{status:409});
