@@ -22,7 +22,7 @@ export default function AdminPage(){
  useEffect(()=>{fetch("/api/admin/surveys").then(r=>r.json()).then(x=>{if(Array.isArray(x)&&x.length){setSurveys(x);setSurveySlug(x[0].slug)}})},[]);
  useEffect(()=>{if(surveySlug)loadDashboard()},[surveySlug]);
  useEffect(()=>{if(tab==="manage"&&surveySlug)loadConfig()},[tab,surveySlug]);
- useEffect(()=>{const s=surveys.find(v=>v.slug===surveySlug);if(s)fetch(\`/api/admin/compare?seriesKey=\${encodeURIComponent(s.seriesKey)}\`).then(r=>r.json()).then(x=>Array.isArray(x)&&setCompare(x))},[surveySlug,surveys]);
+ useEffect(()=>{const s=surveys.find(v=>v.slug===surveySlug);if(s)fetch(`/api/admin/compare?seriesKey=${encodeURIComponent(s.seriesKey)}`).then(r=>r.json()).then(x=>Array.isArray(x)&&setCompare(x))},[surveySlug,surveys]);
 
  const request=async(method:string,body:Record<string,unknown>)=>{const r=await fetch("/api/admin/config",{method,headers:{"Content-Type":"application/json"},body:JSON.stringify({...body,slug:surveySlug})});const x=await r.json();if(!r.ok)throw new Error(x.error||"عملیات ناموفق");return x};
  const add=async(kind:"shop"|"question")=>{try{await request("POST",{kind,name:shop,text,type});setShop("");setText("");await loadConfig()}catch(e){setError((e as Error).message)}};
