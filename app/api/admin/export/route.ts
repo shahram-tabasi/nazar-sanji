@@ -29,5 +29,4 @@ export async function GET(req:Request){
    const ws=XLSX.utils.aoa_to_sheet(sheetRows);const headerRow=q.type==="TEXT"?2:1;for(let c=0;c<(q.type==="TEXT"?5:4);c++){const cell=ws[XLSX.utils.encode_cell({r:headerRow,c})];if(cell)cell.s=headerStyle}ws["!cols"]=q.type==="TEXT"?[{wch:24},{wch:18},{wch:24},{wch:45},{wch:40}]:[{wch:24},{wch:16},{wch:14},{wch:44}];XLSX.utils.book_append_sheet(wb,ws,safeName((q.sortOrder+1)+"-"+q.text));
  }
  const out=XLSX.write(wb,{type:"buffer",bookType:"xlsx",cellStyles:true});
- return new Response(out,{headers:{"Content-Type":"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","Content-Disposition:`attachment; filename="${slug}-feedback.xlsx"`}});
-}
+ return new Response(out,{headers:{"Content-Type":"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","Content-Disposition":"attachment; filename="+slug+"-feedback.xlsx"}});\n}
