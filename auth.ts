@@ -1,11 +1,8 @@
 import {NextAuthOptions} from "next-auth";
-import KeycloakProvider from "next-auth/providers/keycloak";
+import CredentialsProvider from "next-auth/providers/credentials";
 export const authOptions:NextAuthOptions={
- providers:[KeycloakProvider({clientId:process.env.KEYCLOAK_CLIENT_ID||"nazar-sanji",clientSecret:process.env.KEYCLOAK_CLIENT_SECRET||"",issuer:process.env.KEYCLOAK_ISSUER||"http://localhost:8080/realms/electro-kavir"})],
- session:{strategy:"jwt"},
- callbacks:{
-  async jwt({token,account,profile}){if(account) token.accessToken=account.access_token;if(profile){const p=profile as {realm_access?:{roles?:string[]}};token.roles=p.realm_access?.roles||[]}return token},
-  async session({session,token}){(session as any).accessToken=token.accessToken;(session.user as any).roles=token.roles||[];return session}
- },
- pages:{signIn:"/api/auth/signin"}
+ providers:[CredentialsProvider({name:"ورود داخلی",credentials:{username:{label:"نام کاربری",type:"text"},password:{label:"رمز عبور",type:"password"}},async authorize(credentials){if(!credentials?.username||!credentials?.password)return null;const username=process.env.ADMIN_USERNAME||"admin";const password=process.env.ADMIN_PASSWORD||"change-this-admin-password";if(credentials.username===username&&credentials.password===password)return {id:"internal-admin",name:"مدیر منابع انسانی",email:"admin@local"};return null;}})],
+ session:{strategy:"jwt",maxAge:86400,updateAge:3600},
+ callbacks:{async jwt({token,user}){if(user){token.role="survey-admin";token.name=user.name}return token},async session({session,token}){(session.user as any).role=token.role;return session}},
+ pages:{signIn:"/login"}
 };
