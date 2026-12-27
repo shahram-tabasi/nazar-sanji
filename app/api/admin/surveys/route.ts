@@ -12,7 +12,7 @@ export async function POST(req:Request){
  const b=await req.json(); const source=b.cloneFromSlug?await prisma.survey.findUnique({where:{slug:b.cloneFromSlug},include:{shops:true,questions:true}}):null;
  if(b.cloneFromSlug&&!source)return NextResponse.json({error:"فرم مبنا یافت نشد"},{status:404});
  if(!b.slug||!b.title)return NextResponse.json({error:"شناسه و عنوان دوره الزامی است"},{status:400});
- const slug=String(b.slug).trim().toLowerCase().replace(/[^a-z0-9-]/g,"-");
+ const cleanedSlug=String(b.slug).trim().toLowerCase().replace(/[^a-z0-9-]/g,"-").replace(/-+/g,"-").replace(/^-|-$/g,""); const slug=cleanedSlug||("store-"+Date.now());
  try{
   const seriesKey=String(b.seriesKey||source?.seriesKey||slug).trim();
   const last=await prisma.survey.aggregate({where:{seriesKey},_max:{periodNumber:true}});
