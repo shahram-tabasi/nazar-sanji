@@ -11,7 +11,7 @@ const colors=["#07865f","#e7a93b","#5b8def","#d95f59","#8b5cf6","#14b8a6"];
 const scaleColors=["#07865f","#5b8def","#e7a93b","#d95f59"];
 
 function QuestionVisualization({q,index}:{q:Q;index:number}){
- const chartData=q.values.filter(v=>v.count>0);
+
  if(q.type==="YES_NO") return <ResponsiveContainer width="100%" height={270}><PieChart><Pie data={q.values} dataKey="count" nameKey="value" cx="50%" cy="50%" outerRadius={92} innerRadius={42} paddingAngle={5}>{q.values.map((_,i)=><Cell key={i} fill={colors[i%colors.length]}/>)}</Pie><Tooltip/><Legend/></PieChart></ResponsiveContainer>;
  if(index%3===0) return <ResponsiveContainer width="100%" height={270}><RadarChart data={q.values}><PolarGrid/><PolarAngleAxis dataKey="value"/><Radar dataKey="count" stroke="#07865f" fill="#07865f" fillOpacity=".45"/><Tooltip/></RadarChart></ResponsiveContainer>;
  if(index%3===1) return <ResponsiveContainer width="100%" height={270}><BarChart data={q.values} margin={{top:8,right:12,left:0,bottom:8}}><CartesianGrid strokeDasharray="4 4" stroke="#edf1f0"/><XAxis dataKey="value"/><YAxis allowDecimals={false}/><Tooltip/><Bar dataKey="count" radius={[8,8,2,2]}>{q.values.map((_,i)=><Cell key={i} fill={scaleColors[i%scaleColors.length]}/>)}</Bar></BarChart></ResponsiveContainer>;
