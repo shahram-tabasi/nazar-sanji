@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: nazar_sanji
+      POSTGRES_USER: nazar
+      POSTGRES_PASSWORD: nazar_password
+    volumes:
+      - nazar_postgres:/var/lib/postgresql/data
+    restart: unless-stopped
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    command: start-dev --import-realm
+    environment:
+      KC_DB: dev-file
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: change-this-admin-password
+    volumes:
+      - ./keycloak/realm-electro-kavir.json:/opt/keycloak/data/import/realm-electro-kavir.json:ro
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://nazar:nazar_password@postgres:5432/nazar_sanji?schema=public
+      NEXTAUTH_URL: ${NEXTAUTH_URL:-http://localhost:3000}
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:-change-this-to-a-long-random-secret}
+      KEYCLOAK_ISSUER: ${KEYCLOAK_ISSUER:-http://localhost:8080/realms/electro-kavir}
+      KEYCLOAK_CLIENT_ID: ${KEYCLOAK_CLIENT_ID:-nazar-sanji}
+      KEYCLOAK_CLIENT_SECRET: ${KEYCLOAK_CLIENT_SECRET:-change-this-client-secret}
+    depends_on:
+      - postgres
+      - keycloak
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+volumes:
+  nazar_postgres:
