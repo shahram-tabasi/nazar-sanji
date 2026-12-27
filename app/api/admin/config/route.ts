@@ -59,5 +59,9 @@ export async function DELETE(req:Request){
     if(b.kind==="shop") await prisma.shop.delete({where:{id:b.id}});
     else await prisma.question.delete({where:{id:b.id}});
     return NextResponse.json({ok:true});
-  }catch{\n    if(b.kind==="shop") await prisma.shop.update({where:{id:b.id},data:{active:false}});\n    else await prisma.question.update({where:{id:b.id},data:{active:false}});\n    return NextResponse.json({ok:true,softDeleted:true});\n  }
+  }catch{
+    if(b.kind==="shop") await prisma.shop.update({where:{id:b.id},data:{active:false}});
+    else await prisma.question.update({where:{id:b.id},data:{active:false}});
+    return NextResponse.json({ok:true,softDeleted:true});
+  }
 }
