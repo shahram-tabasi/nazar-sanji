@@ -12,8 +12,8 @@ export async function GET(req:Request){
   const survey=await surveyFor(slug);
   if(!survey) return NextResponse.json({error:"نظرسنجی یافت نشد"},{status:404});
   const [shops,questions]=await Promise.all([
-    prisma.shop.findMany({where:{surveyId:survey.id,groupKey:survey.shopGroup},orderBy:{name:"asc"}}),
-    prisma.question.findMany({where:{surveyId:survey.id},orderBy:{sortOrder:"asc"}})
+    prisma.shop.findMany({where:{surveyId:survey.id,groupKey:survey.shopGroup,active:true},orderBy:{name:"asc"}}),
+    prisma.question.findMany({where:{surveyId:survey.id,active:true},orderBy:{sortOrder:"asc"}})
   ]);
   return NextResponse.json({survey,shops,questions});
 }
@@ -59,5 +59,5 @@ export async function DELETE(req:Request){
     if(b.kind==="shop") await prisma.shop.delete({where:{id:b.id}});
     else await prisma.question.delete({where:{id:b.id}});
     return NextResponse.json({ok:true});
-  }catch{return NextResponse.json({error:"این مورد به پاسخ‌های ثبت‌شده وابسته است و حذف مستقیم ممکن نیست. ابتدا آن را غیرفعال کنید."},{status:409})}
+  }catch{\n    if(b.kind==="shop") await prisma.shop.update({where:{id:b.id},data:{active:false}});\n    else await prisma.question.update({where:{id:b.id},data:{active:false}});\n    return NextResponse.json({ok:true,softDeleted:true});\n  }
 }
