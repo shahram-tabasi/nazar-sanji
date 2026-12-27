@@ -5,7 +5,7 @@ export async function GET(_req:Request,{params}:{params:Promise<{slug:string}>})
  const survey=await prisma.survey.findUnique({where:{slug},include:{questions:{where:{active:true},orderBy:{sortOrder:"asc"}}}});
  if(!survey||!survey.active)return NextResponse.json({error:"نظرسنجی یافت نشد"},{status:404});
  const shops=await prisma.shop.findMany({where:{surveyId:survey.id,groupKey:survey.shopGroup,active:true},orderBy:{name:"asc"}});
- return NextResponse.json({id:survey.id,slug:survey.slug,title:survey.title,description:survey.description,requireFullName:survey.requireFullName,requirePersonnel:survey.requirePersonnel,requireDepartment:survey.requireDepartment,requireShop:survey.requireShop,shops,questions:survey.questions});
+ return NextResponse.json({id:survey.id,slug:survey.slug,title:survey.title,description:survey.description,periodLabel:survey.periodLabel,periodNumber:survey.periodNumber,requireFullName:survey.requireFullName,requirePersonnel:survey.requirePersonnel,requireDepartment:survey.requireDepartment,requireShop:survey.requireShop,shops,questions:survey.questions});
 }
 export async function POST(req:Request,{params}:{params:Promise<{slug:string}>}){
  const {slug}=await params; const body=await req.json();
