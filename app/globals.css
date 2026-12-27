@@ -29,3 +29,13 @@
 .form-error{display:flex;justify-content:space-between;align-items:center}.form-error button{border:0;background:transparent;color:inherit;font-size:18px}
 @media(max-width:900px){.manage-layout{grid-template-columns:1fr}.question-add{align-items:stretch;flex-direction:column}.question-add .submit-btn{width:100%}}
 @media(max-width:600px){.brand-logo{width:42px;height:42px}.admin-actions{width:100%}.survey-switcher{max-width:180px}.manage-row{align-items:flex-start;flex-direction:column}.manage-row>div{width:100%;text-align:left}.question-row span{width:100%}}
+
+.status-pill{display:inline-flex;align-items:center;gap:5px;border-radius:20px;padding:8px 11px;background:#fff1f0;color:#b42318;font-size:11px;font-weight:800;white-space:nowrap}
+.status-pill.active{background:#e8f4ef;color:#076447}
+.secondary-action{border:1px solid var(--line);border-radius:11px;padding:9px 12px;background:#fff;color:var(--brand);font-weight:700;white-space:nowrap}
+.secondary-action:hover{border-color:var(--brand);background:#f3fbf7}
+.admin-header{gap:16px;flex-wrap:wrap}.admin-actions{flex-wrap:wrap}.admin-actions .chart-select{margin:0;width:auto;min-width:170px}
+.chart-grid{align-items:stretch}.chart-grid .panel{min-width:0}.chart-box{min-width:0}
+@media(max-width:1100px){.admin-shell{padding:16px}.admin-actions{max-width:100%;justify-content:flex-end}.admin-title h1{font-size:24px}}
+@media(max-width:720px){.admin-shell{padding:12px}.admin-header{align-items:flex-start}.admin-header .brand{flex:1;min-width:180px}.admin-actions{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:7px}.admin-actions .survey-switcher{grid-column:span 2;width:100%;max-width:none}.admin-actions a,.admin-actions button,.secondary-action,.status-pill{display:flex;justify-content:center;align-items:center;min-height:42px;padding:8px;font-size:11px}.admin-tabs{display:grid;grid-template-columns:1fr 1fr}.admin-tabs button:last-child{grid-column:span 2}.admin-title{display:block}.admin-title .live,.admin-title .status-pill{display:inline-flex;margin-top:12px}.kpis{grid-template-columns:1fr 1fr;gap:9px}.kpi{padding:13px}.kpi strong{font-size:22px}.chart-grid{grid-template-columns:1fr;gap:10px}.panel.wide{grid-column:auto}.panel{padding:14px}.question-chart{min-height:350px}.embedded-form{height:calc(100vh - 150px);min-height:560px}.form-grid{grid-template-columns:1fr}}
+@media(max-width:420px){.kpis{grid-template-columns:1fr}.admin-actions{grid-template-columns:1fr}.admin-actions .survey-switcher{grid-column:auto}.admin-tabs{grid-template-columns:1fr}.admin-tabs button:last-child{grid-column:auto}.chart-box{height:245px}.question-chart .chart-box{height:240px}.brand b{font-size:16px}}
