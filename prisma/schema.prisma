@@ -11,6 +11,9 @@ model Survey {
   title       String
   description String?
   shopGroup   String     @default("default")
+  seriesKey   String     @default("shirkuh")
+  periodLabel String     @default("دوره اول")
+  periodNumber Int       @default(1)
   requireFullName Boolean @default(true)
   requirePersonnel Boolean @default(true)
   requireDepartment Boolean @default(false)
