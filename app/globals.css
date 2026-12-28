@@ -105,3 +105,10 @@ html.theme-dark-page,html.theme-dark-page body{background:#0d1714!important;colo
   .question-chart .chart-box{height:198px}
   .chart-grid>.panel:not(.question-chart) .chart-box{height:205px}
 }
+
+/* Drag and drop question ordering */
+.question-row[draggable="true"]{cursor:grab;user-select:none;transition:transform .16s,opacity .16s,box-shadow .16s}
+.question-row[draggable="true"]:active{cursor:grabbing}
+.question-row.is-dragging{opacity:.48;transform:scale(.985);box-shadow:0 12px 24px rgba(8,127,91,.16)}
+.drag-handle{display:inline-grid!important;place-items:center;width:22px;height:22px;border-radius:7px;background:#e8f4ef;color:var(--brand);font-size:15px!important;line-height:1;cursor:grab}
+.theme-dark .drag-handle{background:#1c3c31;color:#a8e8d0}
