@@ -21,7 +21,7 @@ function QuestionVisualization({q,index}:{q:Q;index:number}){
 }
 export default function AdminPage(){
  const [tab,setTab]=useState<"dashboard"|"manage"|"form">("dashboard");
- const [dark,setDark]=useState(false),[modal,setModal]=useState<"store"|"period"|"edit-period"|null>(null),[modalForm,setModalForm]=useState({title:"",slug:"",label:""});
+ const [dark,setDark]=useState(false),[modal,setModal]=useState<"store"|"period"|"edit-period"|"shop"|"question"|null>(null),[modalForm,setModalForm]=useState({title:"",slug:"",label:""});
  const [surveySlug,setSurveySlug]=useState("shirkuh"),[surveys,setSurveys]=useState<SurveyItem[]>([]);
  const [data,setData]=useState<Dashboard|null>(null),[compare,setCompare]=useState<CompareItem[]>([]),[config,setConfig]=useState<{shops:Item[];questions:Item[]}>({shops:[],questions:[]});
  const [error,setError]=useState(""),[shop,setShop]=useState(""),[text,setText]=useState(""),[type,setType]=useState("SCALE");
