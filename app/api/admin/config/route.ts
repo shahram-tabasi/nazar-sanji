@@ -36,7 +36,8 @@ export async function POST(req:Request){
     if(!String(b.text||"").trim()) return NextResponse.json({error:"متن پرسش الزامی است"},{status:400});
     return NextResponse.json(await prisma.question.create({data:{
       text:String(b.text).trim(),type:b.type==="YES_NO"?"YES_NO":b.type==="TEXT"?"TEXT":"SCALE",
-      sortOrder:await prisma.question.count({where:{surveyId:survey.id}}),surveyId:survey.id,required:b.required!==false
+      sortOrder:await prisma.question.count({where:{surveyId:survey.id}}),surveyId:survey.id,required:b.required!==false,
+      chartType:b.chartType||(["RADAR","COLUMN","CYLINDER","HORIZONTAL","TREND"][await prisma.question.count({where:{surveyId:survey.id}})%5])
     }}),{status:201});
   }
   return NextResponse.json({error:"نوع نامعتبر است"},{status:400});
@@ -46,7 +47,7 @@ export async function PATCH(req:Request){
   if(!await guard()) return NextResponse.json({error:"احراز هویت لازم است"},{status:401});
   const b=await req.json(); if(!b.id) return NextResponse.json({error:"شناسه الزامی است"},{status:400});
   try{
-    if(b.kind==="shop") return NextResponse.json(await prisma.shop.update({where:{id:b.id},data:{name:String(b.name||"").trim(),active:b.active!==false}}));
+    if(b.kind==="shop") return NextResponse.json(await prisma.shop.update({where:{id:b.id},data:{name:String(b.name||"").trim(),active:b.active!==false,chartType:b.chartType||undefined}}));
     if(b.kind==="question") return NextResponse.json(await prisma.question.update({where:{id:b.id},data:{text:String(b.text||"").trim(),type:b.type==="YES_NO"?"YES_NO":b.type==="TEXT"?"TEXT":"SCALE",required:b.required!==false,active:b.active!==false}}));
     return NextResponse.json({error:"نوع نامعتبر است"},{status:400});
   }catch{return NextResponse.json({error:"ویرایش انجام نشد"},{status:400})}
