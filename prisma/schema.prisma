@@ -43,6 +43,7 @@ model Question {
   sortOrder Int      @default(0)
   active    Boolean  @default(true)
   required  Boolean  @default(true)
+  chartType String?
   surveyId  String
   survey    Survey   @relation(fields: [surveyId], references: [id], onDelete: Cascade)
   answers   Answer[]
