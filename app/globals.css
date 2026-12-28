@@ -69,3 +69,9 @@ html.theme-dark-page,html.theme-dark-page body{background:#0d1714!important;colo
 
 .admin-shell:not(.theme-dark) .panel,.admin-shell:not(.theme-dark) .kpi{box-shadow:14px 14px 30px rgba(183,204,196,.36),-10px -10px 24px rgba(255,255,255,.92);border-color:rgba(255,255,255,.85)}
 .theme-dark .panel,.theme-dark .kpi{box-shadow:10px 10px 24px rgba(0,0,0,.24),-5px -5px 16px rgba(34,63,53,.28)}
+
+.logout-action{border:1px solid #dfe9e5!important;border-radius:9px!important;padding:8px 11px;background:transparent!important;color:var(--muted)!important;font-size:11px;font-weight:700}
+.logout-action:hover{border-color:#d95f59!important;color:#b42318!important;background:#fff7f6!important}
+.confirm-modal p{color:var(--muted);font-size:13px;line-height:2;margin:5px 0 15px}
+.danger-confirm{background:#b42318!important;color:#fff!important;border-color:#b42318!important}
+.chart-box .recharts-wrapper{margin:auto}.chart-box .recharts-text{font-family:Vazirmatn,Arial,sans-serif;font-size:10px;fill:var(--muted)}.chart-box .recharts-cartesian-axis-line{stroke:var(--line)}.chart-box .recharts-cartesian-grid-horizontal line{stroke:var(--line);stroke-opacity:.55}.chart-box .recharts-tooltip-wrapper{outline:none}.chart-box .recharts-default-tooltip{border:1px solid var(--line)!important;border-radius:10px!important;background:var(--card)!important;box-shadow:0 10px 24px rgba(13,62,43,.12)!important;font-family:Vazirmatn,Arial,sans-serif!important}
