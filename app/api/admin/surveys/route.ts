@@ -23,7 +23,7 @@ export async function POST(req:Request){
    periodNumber,active:b.active!==false,requireFullName:source?.requireFullName??true,requirePersonnel:source?.requirePersonnel??true,
    requireDepartment:source?.requireDepartment??false,requireShop:source?.requireShop??true,
    shops:source?{create:source.shops.map(s=>({name:s.name,groupKey:source.shopGroup,active:s.active}))}:undefined,
-   questions:source?{create:source.questions.map(q=>({text:q.text,type:q.type,sortOrder:q.sortOrder,active:q.active,required:q.required}))}:undefined
+   questions:source?{create:source.questions.map(q=>({text:q.text,type:q.type,sortOrder:q.sortOrder,active:q.active,required:q.required,chartType:q.chartType}))}:undefined
   },include:{_count:{select:{responses:true,shops:true}}}});
   return NextResponse.json(survey,{status:201});
  }catch{return NextResponse.json({error:"این شناسه قبلاً استفاده شده است یا اطلاعات دوره نامعتبر است"},{status:409})}
