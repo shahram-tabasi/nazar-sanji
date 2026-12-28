@@ -87,3 +87,21 @@ html.theme-dark-page,html.theme-dark-page body{background:#0d1714!important;colo
 .theme-dark .chart-axis-label,.theme-dark .chart-label{fill:#9eb3aa}.theme-dark .chart-value,.theme-dark .donut-total{fill:#edf5f1}.theme-dark .donut-caption{fill:#9eb3aa}
 
 .live small{font-size:10px;font-weight:500;opacity:.7}.infographic-svg{shape-rendering:geometricPrecision}.infographic-svg text{user-select:none}
+
+/* Compact chart cards and readable labels */
+.question-chart{min-height:330px}
+.question-chart .panel-head h2{font-size:13px;line-height:1.55;max-width:96%;overflow-wrap:anywhere}
+.question-chart .panel-head p{margin-top:3px}
+.question-chart .chart-box{height:232px;margin-top:3px}
+.chart-grid>.panel:not(.question-chart) .chart-box{height:246px}
+.chart-label,.chart-axis-label{paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-opacity:.8}
+.theme-dark .chart-label,.theme-dark .chart-axis-label{stroke:#17221f}
+@media(max-width:720px){
+  .question-chart{min-height:300px}
+  .question-chart .chart-box{height:210px}
+  .chart-grid>.panel:not(.question-chart) .chart-box{height:220px}
+}
+@media(max-width:420px){
+  .question-chart .chart-box{height:198px}
+  .chart-grid>.panel:not(.question-chart) .chart-box{height:205px}
+}
