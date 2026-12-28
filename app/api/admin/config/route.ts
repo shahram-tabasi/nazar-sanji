@@ -45,7 +45,18 @@ export async function POST(req:Request){
 
 export async function PATCH(req:Request){
   if(!await guard()) return NextResponse.json({error:"احراز هویت لازم است"},{status:401});
-  const b=await req.json(); if(!b.id) return NextResponse.json({error:"شناسه الزامی است"},{status:400});
+  const b=await req.json();
+  const survey=await surveyFor(b.slug||"shirkuh");
+  if(!survey) return NextResponse.json({error:"نظرسنجی یافت نشد"},{status:404});
+  if(b.kind==="question-order"&&Array.isArray(b.items)){
+    const requested=b.items.filter((item:any)=>item&&typeof item.id==="string");
+    const allowed=await prisma.question.findMany({where:{surveyId:survey.id,id:{in:requested.map((item:any)=>item.id)}},select:{id:true}});
+    const allowedIds=new Set(allowed.map(q=>q.id));
+    const updates=requested.filter((item:any)=>allowedIds.has(item.id)&&Number.isFinite(Number(item.sortOrder)));
+    await prisma.$transaction(updates.map((item:any)=>prisma.question.update({where:{id:item.id},data:{sortOrder:Number(item.sortOrder)}})));
+    return NextResponse.json({ok:true,count:updates.length});
+  }
+  if(!b.id) return NextResponse.json({error:"شناسه الزامی است"},{status:400});
   try{
     if(b.kind==="shop") return NextResponse.json(await prisma.shop.update({where:{id:b.id},data:{name:String(b.name||"").trim(),active:b.active!==false}}));
     if(b.kind==="question") return NextResponse.json(await prisma.question.update({where:{id:b.id},data:{text:String(b.text||"").trim(),type:b.type==="YES_NO"?"YES_NO":b.type==="TEXT"?"TEXT":"SCALE",required:b.required!==false,active:b.active!==false,chartType:b.chartType||undefined}}));
