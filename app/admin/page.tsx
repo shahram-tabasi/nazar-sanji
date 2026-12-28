@@ -3,7 +3,7 @@ import {useEffect,useState} from "react";
 import {BarChart,Bar,PieChart,Pie,Cell,AreaChart,Area,RadarChart,Radar,PolarGrid,PolarAngleAxis,XAxis,YAxis,CartesianGrid,Tooltip,ResponsiveContainer,Legend} from "recharts";
 
 type Q={id:string;text:string;type:"SCALE"|"YES_NO"|"TEXT";required:boolean;values:{value:string;count:number}[]};
-type Dashboard={survey?:{title:string;active:boolean;periodLabel:string;periodNumber:number};total:number;shops:{id:string;name:string;count:number}[];questions:Q[];responses:{name:string;code:string;shop:string;date:string;comment:string|null}[]};
+type Dashboard={survey?:{title:string;active:boolean;periodLabel:string;periodNumber:number};total:number;shops:{id:string;name:string;count:number}[];questions:Q[];responses:{id:string;name:string;code:string;shop:string;date:string;comment:string|null}[]};
 type Item={id:string;name?:string;text?:string;type?:string;required?:boolean};
 type SurveyItem={slug:string;title:string;shopGroup:string;seriesKey:string;periodLabel:string;periodNumber:number;active:boolean};
 type CompareItem={slug:string;title:string;periodLabel:string;periodNumber:number;total:number;active:boolean};
