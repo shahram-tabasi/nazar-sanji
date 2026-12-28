@@ -31,6 +31,12 @@ export async function POST(req:Request){
 export async function PATCH(req:Request){
  if(!await guard())return NextResponse.json({error:"احراز هویت لازم است"},{status:401});
  const b=await req.json();if(!b.slug)return NextResponse.json({error:"شناسه فرم الزامی است"},{status:400});
- try{return NextResponse.json(await prisma.survey.update({where:{slug:b.slug},data:{active:Boolean(b.active)}}))}
+ try{return NextResponse.json(await prisma.survey.update({where:{slug:b.slug},data:{active:b.active===undefined?undefined:Boolean(b.active),title:b.title===undefined?undefined:String(b.title).trim(),periodLabel:b.periodLabel===undefined?undefined:String(b.periodLabel).trim()}}))}
  catch{return NextResponse.json({error:"ویرایش وضعیت فرم انجام نشد"},{status:400})}
+}
+export async function DELETE(req:Request){
+ if(!await guard())return NextResponse.json({error:"احراز هویت لازم است"},{status:401});
+ const b=await req.json();if(!b.slug)return NextResponse.json({error:"شناسه فرم الزامی است"},{status:400});
+ try{await prisma.survey.delete({where:{slug:b.slug}});return NextResponse.json({ok:true})}
+ catch{return NextResponse.json({error:"حذف دوره انجام نشد"},{status:400})}
 }
