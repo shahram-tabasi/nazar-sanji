@@ -66,3 +66,6 @@ html.theme-dark-page,html.theme-dark-page body{background:#0d1714!important;colo
 .modal-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}.modal-head h2{margin:5px 0 0;font-size:18px}.modal-close{border:0;background:transparent;color:var(--muted);font-size:24px;line-height:1}.modal-window label{display:block;color:var(--muted);font-size:12px;font-weight:700;margin:12px 0}.modal-window input{width:100%;margin-top:7px;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);outline:none}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
 .theme-dark-page .modal-window{box-shadow:0 24px 80px rgba(0,0,0,.5)}
 @media(max-width:720px){.jelly-switch{width:48px;height:28px}.jelly-orb{width:22px;height:22px}.jelly-switch.is-dark .jelly-orb{transform:translateX(20px)}.modal-window{padding:18px;border-radius:17px}.modal-actions{display:grid;grid-template-columns:1fr 1fr}.danger-action{font-size:10px;padding:6px}}
+
+.admin-shell:not(.theme-dark) .panel,.admin-shell:not(.theme-dark) .kpi{box-shadow:14px 14px 30px rgba(183,204,196,.36),-10px -10px 24px rgba(255,255,255,.92);border-color:rgba(255,255,255,.85)}
+.theme-dark .panel,.theme-dark .kpi{box-shadow:10px 10px 24px rgba(0,0,0,.24),-5px -5px 16px rgba(34,63,53,.28)}
