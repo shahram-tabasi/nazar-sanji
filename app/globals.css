@@ -85,3 +85,5 @@ html.theme-dark-page,html.theme-dark-page body{background:#0d1714!important;colo
 .donut-caption{fill:var(--muted);font-family:Vazirmatn,Arial,sans-serif;font-size:10px}
 .chart-empty{width:100%;height:100%;display:grid;place-items:center;color:var(--muted);font-size:11px}
 .theme-dark .chart-axis-label,.theme-dark .chart-label{fill:#9eb3aa}.theme-dark .chart-value,.theme-dark .donut-total{fill:#edf5f1}.theme-dark .donut-caption{fill:#9eb3aa}
+
+.live small{font-size:10px;font-weight:500;opacity:.7}.infographic-svg{shape-rendering:geometricPrecision}.infographic-svg text{user-select:none}
