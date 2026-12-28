@@ -1,5 +1,6 @@
 "use client";
 import {useEffect,useState} from "react";
+import type {ReactNode} from "react";
 import {signOut} from "next-auth/react";
 
 
@@ -14,7 +15,7 @@ const scaleColors=["#07865f","#5b8def","#e7a93b","#d95f59"];
 type ChartDatum={value:string;count:number};
 const palette=["#07865f","#19b99a","#5b8def","#e7a93b","#d95f59","#263f70"];
 const emptyChart=<div className="chart-empty">داده کافی برای نمایش نمودار وجود ندارد</div>;
-const ChartFrame=({children}:{children:React.ReactNode})=><svg className="infographic-svg" viewBox="0 0 640 280" role="img">{children}</svg>;
+const ChartFrame=({children}:{children:ReactNode})=><svg className="infographic-svg" viewBox="0 0 640 280" role="img">{children}</svg>;
 function InfographicColumns({data,cylinders=false}:{data:ChartDatum[];cylinders?:boolean}){
  const values=data.filter(v=>v.count>0);if(!values.length)return emptyChart;
  const max=Math.max(...values.map(v=>v.count),1),base=224,plot=164,left=64,step=520/Math.max(values.length,1);
