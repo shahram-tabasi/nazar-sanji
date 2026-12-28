@@ -75,3 +75,13 @@ html.theme-dark-page,html.theme-dark-page body{background:#0d1714!important;colo
 .confirm-modal p{color:var(--muted);font-size:13px;line-height:2;margin:5px 0 15px}
 .danger-confirm{background:#b42318!important;color:#fff!important;border-color:#b42318!important}
 .chart-box .recharts-wrapper{margin:auto}.chart-box .recharts-text{font-family:Vazirmatn,Arial,sans-serif;font-size:10px;fill:var(--muted)}.chart-box .recharts-cartesian-axis-line{stroke:var(--line)}.chart-box .recharts-cartesian-grid-horizontal line{stroke:var(--line);stroke-opacity:.55}.chart-box .recharts-tooltip-wrapper{outline:none}.chart-box .recharts-default-tooltip{border:1px solid var(--line)!important;border-radius:10px!important;background:var(--card)!important;box-shadow:0 10px 24px rgba(13,62,43,.12)!important;font-family:Vazirmatn,Arial,sans-serif!important}
+
+/* Data-driven infographic SVG charts */
+.chart-box{display:flex;align-items:center;justify-content:center;overflow:hidden}
+.infographic-svg{width:100%;height:100%;overflow:visible}
+.chart-axis-label,.chart-label{fill:var(--muted);font-family:Vazirmatn,Arial,sans-serif;font-size:10px}
+.chart-value{fill:var(--ink);font-family:Vazirmatn,Arial,sans-serif;font-size:11px;font-weight:800}
+.donut-total{fill:var(--ink);font-family:Vazirmatn,Arial,sans-serif;font-size:24px;font-weight:800}
+.donut-caption{fill:var(--muted);font-family:Vazirmatn,Arial,sans-serif;font-size:10px}
+.chart-empty{width:100%;height:100%;display:grid;place-items:center;color:var(--muted);font-size:11px}
+.theme-dark .chart-axis-label,.theme-dark .chart-label{fill:#9eb3aa}.theme-dark .chart-value,.theme-dark .donut-total{fill:#edf5f1}.theme-dark .donut-caption{fill:#9eb3aa}
