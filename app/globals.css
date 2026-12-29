@@ -115,3 +115,7 @@ html.theme-dark-page,html.theme-dark-page body{background:#0d1714!important;colo
 
 .public-link-input{direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;letter-spacing:.01em}
 .theme-dark .public-link-input{background:#111b18;color:#edf5f1;border-color:#294039}
+
+.public-qr{display:grid;place-items:center;width:220px;height:220px;margin:8px auto 16px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 24px rgba(13,62,43,.12)}
+.public-qr svg{display:block;width:190px;height:190px}
+.theme-dark .public-qr{border-color:#294039;box-shadow:0 12px 28px rgba(0,0,0,.28)}
