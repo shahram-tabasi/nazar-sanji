@@ -19,7 +19,8 @@
     "next-auth": "4.24.11",
     "jose": "5.9.6",
     "xlsx": "0.18.5",
-    "recharts": "2.15.0"
+    "recharts": "2.15.0",
+    "qrcode.react": "4.2.0"
   },
   "devDependencies": {
     "prisma": "6.0.0",
